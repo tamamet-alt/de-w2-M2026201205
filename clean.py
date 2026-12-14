@@ -29,4 +29,10 @@ n = len(orders)
 orders = orders[orders["amount"] > 0]
 step("orders: mənfi məbləğ", n, len(orders), n - len(orders),
      "sifariş məbləği mənfi ola bilməz (düzgünlük)")
+# ADDIM 4: gələcək tarix (2027)
+orders["order_date"] = pd.to_datetime(orders["order_date"], format="%d.%m.%Y")
+n = len(orders)
+orders = orders[orders["order_date"] <= "2026-12-31"]
+step("orders: gələcək tarix (2027)", n, len(orders), n - len(orders),
+     "tarix 2026-dan kənardadır, mümkün deyil (vaxtında olma)")
 save_log()
