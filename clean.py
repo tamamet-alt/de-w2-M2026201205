@@ -35,4 +35,10 @@ n = len(orders)
 orders = orders[orders["order_date"] <= "2026-12-31"]
 step("orders: gələcək tarix (2027)", n, len(orders), n - len(orders),
      "tarix 2026-dan kənardadır, mümkün deyil (vaxtında olma)")
+# ADDIM 5: status standartlaşdırma
+old_status = orders["status"].copy()
+orders["status"] = orders["status"].str.strip().str.lower()
+changed = (old_status != orders["status"]).sum()
+step("orders: status standartlaşdırma", len(orders), len(orders), changed,
+     "Completed/completed eyni status kimi birləşdirildi (ardıcıllıq)")
 save_log()
