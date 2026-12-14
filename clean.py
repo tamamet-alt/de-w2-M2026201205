@@ -70,4 +70,29 @@ print("müştərisi tapılmayan sifariş:", orphans)
 full["city"] = full["city"].fillna("Naməlum")
 step("merge: müştərisi tapılmayan sifarişlər saxlandı", n, len(full), orphans,
      "müştəri cədvəlində yoxdur, city='Naməlum' yazıldı, sətir silinmədi (düzgünlük)")
+# TAPŞIRIQ 4: analitik cədvəllər
+pd.set_option("display.width", 250)
+pd.set_option("display.max_columns", 20)
+
+# (a) şəhər x ay gəlir (yalnız completed)
+done = full[full["status"] == "completed"].copy()
+done["month"] = done["order_date"].dt.to_period("M")
+pivot = done.pivot_table(index="city", columns="month", values="amount",
+                         aggfunc="sum", fill_value=0).round(2)
+print("(a) şəhər x ay gəlir:")
+print(pivot)
+
+# (b) 1-ci və 2-ci sifariş arası günlərin medianı
+d = full.sort_values(["customer_id", "order_date", "order_id"]).copy()
+d["order_no"] = d.groupby("customer_id").cumcount() + 1
+d["gap"] = d.groupby("customer_id")["order_date"].diff().dt.days
+print("(b) 1-ci və 2-ci sifariş arası median gün:", d.loc[d["order_no"] == 2, "gap"].median())
+
+# (c) ən çox gəlir
+by_month = pivot.sum()
+by_city = pivot.sum(axis=1)
+best = pivot.stack()
+print("(c) ən çox gəlirli ay:", by_month.idxmax(), by_month.max())
+print("(c) ən çox gəlirli şəhər:", by_city.idxmax(), by_city.max())
+print("(c) ən çox gəlirli şəhər+ay:", best.idxmax(), best.max())
 save_log()
