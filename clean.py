@@ -60,4 +60,14 @@ print(customers["city"].value_counts(dropna=False))
 changed = (old_city != customers["city"]).sum()
 step("customers: city standartlaşdırma", len(customers), len(customers), changed,
      "Bakı/BAKU/baki kimi variantlar 4 şəhərə birləşdirildi (ardıcıllıq)")
+# ADDIM 8: orders + customers birləşdirmə
+n = len(orders)
+full = orders.merge(customers, on="customer_id", how="left",
+                    validate="many_to_one", indicator=True)
+print(full["_merge"].value_counts())
+orphans = (full["_merge"] == "left_only").sum()
+print("müştərisi tapılmayan sifariş:", orphans)
+full["city"] = full["city"].fillna("Naməlum")
+step("merge: müştərisi tapılmayan sifarişlər saxlandı", n, len(full), orphans,
+     "müştəri cədvəlində yoxdur, city='Naməlum' yazıldı, sətir silinmədi (düzgünlük)")
 save_log()

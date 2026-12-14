@@ -6,3 +6,4 @@ orders: gələcək tarix (2027),60714,60605,109,"tarix 2026-dan kənardadır, m�
 orders: status standartlaşdırma,60605,60605,15161,Completed/completed eyni status kimi birləşdirildi (ardıcıllıq)
 customers: tam dublikat,2233,2205,28,"eyni müştəri iki dəfə yüklənib, merge zamanı sətirləri çoxaldardı (unikallıq)"
 customers: city standartlaşdırma,2205,2205,1335,Bakı/BAKU/baki kimi variantlar 4 şəhərə birləşdirildi (ardıcıllıq)
+merge: müştərisi tapılmayan sifarişlər saxlandı,60605,60605,834,"müştəri cədvəlində yoxdur, city='Naməlum' yazıldı, sətir silinmədi (düzgünlük)"
