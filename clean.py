@@ -41,4 +41,11 @@ orders["status"] = orders["status"].str.strip().str.lower()
 changed = (old_status != orders["status"]).sum()
 step("orders: status standartlaşdırma", len(orders), len(orders), changed,
      "Completed/completed eyni status kimi birləşdirildi (ardıcıllıq)")
+# ADDIM 6: customers dublikatlar
+print("customers: təkrar customer_id:", customers["customer_id"].duplicated().sum())
+print("customers: tam təkrar sətir:", customers.duplicated().sum())
+n = len(customers)
+customers = customers.drop_duplicates()
+step("customers: tam dublikat", n, len(customers), n - len(customers),
+     "eyni müştəri iki dəfə yüklənib, merge zamanı sətirləri çoxaldardı (unikallıq)")
 save_log()

@@ -4,3 +4,4 @@ orders: boş məbləğ (N/A),61205,61027,178,"məbləğ yoxdur, gəlir hesablama
 orders: mənfi məbləğ,61027,60714,313,sifariş məbləği mənfi ola bilməz (düzgünlük)
 orders: gələcək tarix (2027),60714,60605,109,"tarix 2026-dan kənardadır, mümkün deyil (vaxtında olma)"
 orders: status standartlaşdırma,60605,60605,15161,Completed/completed eyni status kimi birləşdirildi (ardıcıllıq)
+customers: tam dublikat,2233,2205,28,"eyni müştəri iki dəfə yüklənib, merge zamanı sətirləri çoxaldardı (unikallıq)"
