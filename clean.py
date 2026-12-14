@@ -24,5 +24,9 @@ n = len(orders)
 orders = orders.dropna(subset=["amount"])
 step("orders: boş məbləğ (N/A)", n, len(orders), n - len(orders),
      "məbləğ yoxdur, gəlir hesablamaq olmaz (tamlıq)")
-
+# ADDIM 3: mənfi məbləğ
+n = len(orders)
+orders = orders[orders["amount"] > 0]
+step("orders: mənfi məbləğ", n, len(orders), n - len(orders),
+     "sifariş məbləği mənfi ola bilməz (düzgünlük)")
 save_log()

@@ -1,3 +1,4 @@
 ﻿addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
 orders: tam dublikat,61590,61205,385,eyni sətir iki dəfə yüklənib (unikallıq)
 orders: boş məbləğ (N/A),61205,61027,178,"məbləğ yoxdur, gəlir hesablamaq olmaz (tamlıq)"
+orders: mənfi məbləğ,61027,60714,313,sifariş məbləği mənfi ola bilməz (düzgünlük)
