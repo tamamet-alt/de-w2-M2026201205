@@ -1,0 +1,22 @@
+import pandas as pd
+
+ID = 2026201205
+orders = pd.read_csv(f"orders_{ID}.csv")
+customers = pd.read_json(f"customers_{ID}.jsonl", lines=True)
+
+log = []
+def step(name, before, after, affected, reason):
+    log.append({"addım": name, "əvvəl_sətir": before, "sonra_sətir": after,
+                "təsir_edən_sətir": affected, "səbəb": reason})
+    print(name, "| əvvəl:", before, "| sonra:", after, "| təsir:", affected)
+
+def save_log():
+    pd.DataFrame(log).to_csv("cleaning_log.csv", index=False, encoding="utf-8-sig")
+
+# ADDIM 1: orders tam dublikatlar
+n = len(orders)
+orders = orders.drop_duplicates()
+step("orders: tam dublikat", n, len(orders), n - len(orders),
+     "eyni sətir iki dəfə yüklənib (unikallıq)")
+
+save_log()
