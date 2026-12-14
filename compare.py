@@ -82,6 +82,7 @@ def measure(f, n=3):
 
 
 if __name__ == "__main__":
+    print("ID:", ID)
     a = run_pandas().sort_index()
     b = run_polars().to_pandas().set_index("city").sort_index()
     b = b[a.columns]
