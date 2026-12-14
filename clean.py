@@ -19,4 +19,10 @@ orders = orders.drop_duplicates()
 step("orders: tam dublikat", n, len(orders), n - len(orders),
      "eyni sətir iki dəfə yüklənib (unikallıq)")
 
+# ADDIM 2: boş məbləğ ("N/A")
+n = len(orders)
+orders = orders.dropna(subset=["amount"])
+step("orders: boş məbləğ (N/A)", n, len(orders), n - len(orders),
+     "məbləğ yoxdur, gəlir hesablamaq olmaz (tamlıq)")
+
 save_log()
