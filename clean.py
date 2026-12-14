@@ -109,5 +109,6 @@ best = pivot.stack()
 print("(c) ən çox gəlirli ay:", by_month.idxmax(), by_month.max())
 print("(c) ən çox gəlirli şəhər:", by_city.idxmax(), by_city.max())
 print("(c) ən çox gəlirli şəhər+ay:", best.idxmax(), best.max())
+print("ID:", ID)
 
 save_log()
