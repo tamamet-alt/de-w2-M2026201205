@@ -48,4 +48,16 @@ n = len(customers)
 customers = customers.drop_duplicates()
 step("customers: tam dublikat", n, len(customers), n - len(customers),
      "eyni müştəri iki dəfə yüklənib, merge zamanı sətirləri çoxaldardı (unikallıq)")
+# ADDIM 7: city standartlaşdırma
+city_map = {"baku": "Bakı", "baki": "Bakı", "bakı": "Bakı",
+            "gence": "Gəncə", "gəncə": "Gəncə", "ganja": "Gəncə",
+            "sumqayıt": "Sumqayıt", "sumgait": "Sumqayıt",
+            "lənkəran": "Lənkəran", "lankaran": "Lənkəran"}
+old_city = customers["city"].copy()
+customers["city"] = customers["city"].str.strip().str.lower().map(city_map)
+print("customers: xəritədə olmayan şəhər:", customers["city"].isna().sum())
+print(customers["city"].value_counts(dropna=False))
+changed = (old_city != customers["city"]).sum()
+step("customers: city standartlaşdırma", len(customers), len(customers), changed,
+     "Bakı/BAKU/baki kimi variantlar 4 şəhərə birləşdirildi (ardıcıllıq)")
 save_log()
